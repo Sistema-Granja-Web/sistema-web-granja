@@ -1,0 +1,26 @@
+<div class="container-login">
+  <div class="cartao-login">
+    
+    <div class="cabecalho-marca">
+      <img src="/assets/logo-swg.png" alt="Logo SWG" class="logo">
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="grupo-entrada">
+        <label for="usuario">Usuário</label>
+        <input type="text" id="usuario" formControlName="usuario" placeholder="Administrador">
+      </div>
+
+      <div class="grupo-entrada">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" formControlName="senha" placeholder="******">
+      </div>
+
+      <div class="botoes-acao">
+        <button type="submit" class="botao-entrar" [disabled]="loginForm.invalid">Entrar</button>
+        <button type="button" class="botao-criar" (click)="onCreateUser()">Criar Usuário</button>
+      </div>
+    </form>
+    
+  </div>
+</div>

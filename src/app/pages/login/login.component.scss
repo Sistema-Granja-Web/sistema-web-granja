@@ -1,0 +1,95 @@
+.container-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-image: url('../../../../public/assets/fundo-granja.jpg');
+  background-color: #8FD4E6;
+  background-size: cover;
+  background-position: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.cartao-login {
+  background-color: rgba(255, 255, 255, 0.98);
+  width: 100%;
+  max-width: 340px;
+  padding: 2.5rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.cabecalho-marca {
+  margin-bottom: 1rem;
+}
+
+.logo {
+  width: 250px;
+  height: auto;
+}
+
+.grupo-entrada {
+  text-align: left;
+  margin-bottom: 1.2rem;
+}
+
+.grupo-entrada label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+
+.grupo-entrada input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.grupo-entrada input:focus {
+  border-color: #1A5928;
+}
+
+.botoes-acao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 1.5rem;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.botao-entrar {
+  background-color: #1A5928;
+  color: #FFFFFF;
+}
+
+.botao-entrar:disabled {
+  background-color: #799a80;
+  cursor: not-allowed;
+}
+
+.botao-criar {
+  background-color: #E6B56C;
+  color: #333333;
+}
