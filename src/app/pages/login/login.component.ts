@@ -26,7 +26,7 @@ export class LoginComponent {
     }
   }
 
-  onCreateUser() {
-    console.log('Navegando para criação de usuário...');
+  criarUsuario() {
+    this.router.navigate(['/cadastro']);
   }
 }
