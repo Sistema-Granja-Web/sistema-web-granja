@@ -1,0 +1,225 @@
+.layout-admin {
+  display: flex;
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.conteudo-principal {
+  margin-left: 260px;
+  padding: 2rem 5rem;
+  width: calc(100% - 260px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecalho-admin {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 2rem;
+}
+
+.saudacao {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+.area-filtros {
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.titulo-filtro {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.grupo-filtros {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.select-filtro {
+  padding: 8px 30px 8px 15px;
+  border: 1px solid #C5E1A5;
+  background-color: #F1F8E9;
+  border-radius: 4px;
+  font-size: 1rem;
+  color: #333;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position: right 10px top 50%;
+  background-size: 12px auto;
+}
+
+.select-filtro:focus {
+  border-color: #1A5928;
+}
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.cartao-produto {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+}
+
+.cartao-produto:hover {
+  transform: translateY(-5px);
+}
+
+.imagem-produto {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.info-produto {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.titulo-produto {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  color: #000;
+  font-weight: 700;
+}
+
+.preco-produto {
+  margin: 0 0 1.5rem 0;
+  font-size: 1rem;
+  color: #333;
+  font-weight: 600;
+
+  span {
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+}
+
+.botao-ver-fornecedor {
+  margin-top: auto;
+  background-color: #1A5928;
+  color: #FFFFFF;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.botao-ver-fornecedor:hover {
+  background-color: #13421d;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-conteudo {
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid #EEE;
+
+  h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #1A5928;
+  }
+}
+
+.botao-fechar-icone {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+
+  &:hover {
+    color: #333;
+  }
+}
+
+.modal-corpo {
+  padding: 1.5rem;
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.5;
+
+  p {
+    margin: 0 0 10px 0;
+  }
+
+  strong {
+    color: #000;
+  }
+}
+
+.modal-rodape {
+  padding: 1.2rem 1.5rem;
+  border-top: 1px solid #EEE;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.botao-fechar {
+  background-color: #E6B56C;
+  color: #333;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
