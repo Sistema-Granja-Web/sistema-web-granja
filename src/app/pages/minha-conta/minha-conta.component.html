@@ -1,0 +1,88 @@
+<div class="layout-admin">
+  <app-menu-lateral></app-menu-lateral>
+
+  <main class="conteudo-principal">
+    
+    <header class="cabecalho-admin">
+      <span class="saudacao">Olá, Fornec1</span>
+    </header>
+
+    <div class="container-edicao">
+      <div class="cartao-conta">
+        <h2 class="titulo-cartao">Minha Conta</h2>
+        <p class="subtitulo-cartao">Atualize suas informações de fornecedor abaixo.</p>
+
+        <div class="alerta-sucesso" *ngIf="mensagemSucesso">
+          Dados atualizados com sucesso!
+        </div>
+
+        <form [formGroup]="contaForm" (ngSubmit)="onSubmit()">
+          
+          <div class="linha-entradas">
+            <div class="grupo-entrada metade">
+              <label for="nome">Nome do Fornecedor</label>
+              <input type="text" id="nome" formControlName="nome" placeholder="Nome completo">
+              <small class="erro-validacao" *ngIf="contaForm.get('nome')?.invalid && contaForm.get('nome')?.touched">
+                O nome deve ter pelo menos 3 caracteres.
+              </small>
+            </div>
+
+            <div class="grupo-entrada metade">
+              <label for="cnpj">CNPJ</label>
+              <input type="text" id="cnpj" formControlName="cnpj" placeholder="00.000.000/0001-00" maxlength="18" (input)="aplicarMascaraCnpj($event)">
+              <small class="erro-validacao" *ngIf="contaForm.get('cnpj')?.invalid && contaForm.get('cnpj')?.touched">
+                Informe um CNPJ válido.
+              </small>
+            </div>
+          </div>
+
+          <div class="grupo-entrada">
+            <label for="endereco">Endereço</label>
+            <input type="text" id="endereco" formControlName="endereco" placeholder="Endereço completo">
+            <small class="erro-validacao" *ngIf="contaForm.get('endereco')?.invalid && contaForm.get('endereco')?.touched">
+              O endereço é obrigatório.
+            </small>
+          </div>
+
+          <div class="linha-entradas">
+            <div class="grupo-entrada metade">
+              <label for="telefone">Telefone</label>
+              <input type="text" id="telefone" formControlName="telefone" placeholder="(00) 00000-0000" maxlength="15" (input)="aplicarMascaraTelefone($event)">
+              <small class="erro-validacao" *ngIf="contaForm.get('telefone')?.invalid && contaForm.get('telefone')?.touched">
+                Informe um telefone válido.
+              </small>
+            </div>
+
+            <div class="grupo-entrada metade">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" formControlName="email" placeholder="seu@email.com">
+              <small class="erro-validacao" *ngIf="contaForm.get('email')?.invalid && contaForm.get('email')?.touched">
+                Informe um e-mail válido.
+              </small>
+            </div>
+          </div>
+
+          <div class="grupo-entrada metade">
+            <label for="senha">Nova Senha (deixe em branco para manter a atual)</label>
+            <div class="container-senha">
+              <input [type]="mostrarSenha ? 'text' : 'password'" id="senha" formControlName="senha" placeholder="******">
+              <button type="button" class="botao-olho" (click)="visibilidadeSenha()">
+                <svg *ngIf="!mostrarSenha" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <svg *ngIf="mostrarSenha" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+              </button>
+            </div>
+            <small class="erro-validacao" *ngIf="contaForm.get('senha')?.invalid && contaForm.get('senha')?.touched">
+              A senha deve ter no mínimo 6 caracteres.
+            </small>
+          </div>
+
+          <div class="botoes-acao">
+            <button type="submit" class="botao-salvar" [disabled]="contaForm.invalid">Salvar Alterações</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+  </main>
+</div>

@@ -3,6 +3,7 @@ import { LoginComponent } from './pages/login/login.component';
 import { CadastroComponent } from './pages/cadastro/cadastro.component';
 import { FornecedoresComponent } from './pages/fornecedores/fornecedores.component';
 import { ProdutosComponent } from './pages/produtos/produtos.component';
+import { MinhaContaComponent } from './pages/minha-conta/minha-conta.component';
 
 export const routes: Routes = [
   { 
@@ -20,6 +21,10 @@ export const routes: Routes = [
   { 
     path: 'produtos', 
     component: ProdutosComponent 
+  },
+  { 
+    path: 'minha-conta', 
+    component: MinhaContaComponent 
   },
   { 
     path: '', 
