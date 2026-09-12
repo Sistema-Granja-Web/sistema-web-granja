@@ -1,0 +1,88 @@
+.container-menu {
+  width: 260px;
+  height: 100vh;
+  border-radius: 0 30px 30px 0;
+  background-color: #1A5928;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.cabecalho-logo {
+  padding: 2rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo {
+  width: 200px;
+  height: auto;
+}
+
+.navegacao {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 15px;
+  margin-top: 1.5rem;
+}
+
+.item-menu {
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 12px 2rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  position: relative;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.item-menu:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.item-menu.ativo {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.item-menu.ativo::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background-color: #E6B56C;
+  border-radius: 0 4px 4px 0;
+}
+
+.rodape-menu {
+  padding: 2rem;
+}
+
+.botao-sair {
+  width: 120px;
+  background-color: #FFFFFF;
+  color: #CC0000;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: opacity 0.2s;
+}
+
+.botao-sair:hover {
+  opacity: 0.9;
+}

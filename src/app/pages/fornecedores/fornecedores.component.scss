@@ -1,0 +1,97 @@
+.layout-admin {
+  display: flex;
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.conteudo-principal {
+  margin-left: 260px;
+  padding: 2rem 5rem;
+  width: calc(100% - 260px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecalho-admin {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 3rem;
+}
+
+.saudacao {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+.area-pesquisa {
+  display: flex;
+  align-items: center;
+  background-color: #F4F4F4;
+  border-radius: 25px;
+  padding: 10px 20px;
+  margin-bottom: 2rem;
+  width: 100%; /* max-width removido para preencher a tela */
+}
+
+.input-pesquisa {
+  flex-grow: 1;
+  border: none;
+  background: transparent;
+  font-size: 1.1rem;
+  color: #333;
+  outline: none;
+}
+
+.icone-pesquisa {
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.tabela-dados {
+  width: 100%; /* max-width removido para preencher a tela */
+  border-collapse: collapse;
+  margin-bottom: 4rem;
+}
+
+.tabela-dados th, .tabela-dados td {
+  padding: 15px 10px;
+  text-align: left;
+  border-bottom: 1px solid #000000;
+}
+
+.tabela-dados th {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #000;
+}
+
+.tabela-dados td {
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.celula-acoes {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding-right: 15px;
+}
+
+.botao-acao {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.botao-acao:hover {
+  transform: scale(1.1);
+}
+
