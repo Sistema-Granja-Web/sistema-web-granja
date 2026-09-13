@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { MinhaContaComponent } from './minha-conta.component';
+import { provideRouter } from '@angular/router';
 
 describe('MinhaContaComponent', () => {
   let component: MinhaContaComponent;
@@ -8,16 +8,18 @@ describe('MinhaContaComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MinhaContaComponent]
-    })
-    .compileComponents();
+      imports: [MinhaContaComponent],
+      providers: [
+        provideRouter([])
+      ]
+    }).compileComponents();
 
     fixture = TestBed.createComponent(MinhaContaComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('deve criar o componente', () => {
     expect(component).toBeTruthy();
   });
 });

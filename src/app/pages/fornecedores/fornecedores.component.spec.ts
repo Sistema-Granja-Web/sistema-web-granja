@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { FornecedoresComponent } from './fornecedores.component';
+import { provideRouter } from '@angular/router';
 
 describe('FornecedoresComponent', () => {
   let component: FornecedoresComponent;
@@ -8,16 +8,18 @@ describe('FornecedoresComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FornecedoresComponent]
-    })
-    .compileComponents();
+      imports: [FornecedoresComponent],
+      providers: [
+        provideRouter([])
+      ]
+    }).compileComponents();
 
     fixture = TestBed.createComponent(FornecedoresComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('deve criar o componente', () => {
     expect(component).toBeTruthy();
   });
 });
