@@ -2,55 +2,76 @@
   <app-menu-lateral></app-menu-lateral>
 
   <main class="conteudo-principal">
-    
     <header class="cabecalho-admin">
-      <span class="saudacao">Olá, Administrador</span>
+      <span class="saudacao">
+        {{ usuarioLogado ? "Olá, " + nomeUsuario : "Bem-vindo!" }}
+      </span>
     </header>
 
     <div class="area-filtros">
       <span class="titulo-filtro">Filtrar por:</span>
       <div class="grupo-filtros">
         <div class="filtro-item">
-          <select class="select-filtro">
-            <option value="">Lote</option>
-            <option value="1">Lote 01</option>
-          </select>
-        </div>
-        <div class="filtro-item">
-          <select class="select-filtro">
+          <select class="select-filtro" (change)="aoMudarFornecedor($event)">
             <option value="">Fornecedor</option>
-            <option value="fornec1">Fornec1</option>
+            <option
+              *ngFor="let nomeForn of fornecedoresUnicos"
+              [value]="nomeForn"
+            >
+              {{ nomeForn }}
+            </option>
           </select>
         </div>
         <div class="filtro-item">
-          <select class="select-filtro">
+          <select class="select-filtro" (change)="aoMudarPreco($event)">
             <option value="">Preço</option>
             <option value="asc">Menor Preço</option>
-          </select>
-        </div>
-        <div class="filtro-item">
-          <select class="select-filtro">
-            <option value="">Tipo</option>
-            <option value="branco">Branco</option>
-            <option value="caipira">Caipira</option>
+            <option value="desc">Maior Preço</option>
           </select>
         </div>
       </div>
     </div>
 
-    <div class="grade-produtos">
-      <div class="cartao-produto" *ngFor="let produto of listaProdutos">
-        <img [src]="produto.imagem" [alt]="produto.nome" class="imagem-produto">
+    <p *ngIf="carregando">Carregando produtos...</p>
+    <p *ngIf="erroCarregamento" style="color: #d9534f">
+      {{ erroCarregamento }}
+    </p>
+
+    <div class="grade-produtos" *ngIf="!carregando">
+      <p
+        *ngIf="!erroCarregamento && produtosFiltrados.length === 0"
+        class="mensagem-vazia"
+      >
+        Nenhum produto encontrado.
+      </p>
+
+      <div class="cartao-produto" *ngFor="let produto of produtosFiltrados">
+        <img
+          [src]="produto.imagem"
+          [alt]="produto.nome"
+          class="imagem-produto"
+        />
         <div class="info-produto">
           <h3 class="titulo-produto">{{ produto.nome }}</h3>
-          <p class="preco-produto">{{ produto.preco }}<span>/{{ produto.unidade }}</span></p>
-          <button class="botao-ver-fornecedor" (click)="abrirModalFornecedor(produto.fornecedor)">
+          <p class="preco-produto">
+            {{ produto.valor | currency: "BRL"
+            }}<span>/{{ produto.unidade | lowercase }}</span>
+          </p>
+          <p
+            *ngIf="!produto.possuiEstoque"
+            style="color: #d9534f; font-size: 0.85rem; font-weight: bold"
+          >
+            Sem estoque
+          </p>
+          <button
+            class="botao-ver-fornecedor"
+            (click)="abrirModalFornecedor(produto.fornecedor)"
+          >
             Ver Fornecedor
           </button>
         </div>
       </div>
     </div>
-
   </main>
 </div>
 
@@ -59,7 +80,17 @@
     <div class="modal-cabecalho">
       <h2>Informações do Fornecedor</h2>
       <button class="botao-fechar-icone" (click)="fecharModal()">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -68,7 +99,9 @@
     <div class="modal-corpo" *ngIf="fornecedorSelecionado">
       <p><strong>Nome:</strong> {{ fornecedorSelecionado.nome }}</p>
       <p><strong>Contato:</strong> {{ fornecedorSelecionado.contato }}</p>
-      <p><strong>Localização:</strong> {{ fornecedorSelecionado.localizacao }}</p>
+      <p>
+        <strong>Localização:</strong> {{ fornecedorSelecionado.localizacao }}
+      </p>
     </div>
     <div class="modal-rodape">
       <button class="botao-fechar" (click)="fecharModal()">Fechar</button>

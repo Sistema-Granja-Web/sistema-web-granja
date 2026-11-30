@@ -1,14 +1,21 @@
 .layout-admin {
   display: flex;
   min-height: 100vh;
+  width: 100%;
   background-color: #FFFFFF;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+app-menu-lateral {
+  flex-shrink: 0;
 }
 
 .conteudo-principal {
   margin-left: 260px;
   padding: 2rem 5rem;
   width: calc(100% - 260px);
+  flex: 1;
+  min-width: 0;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -69,6 +76,10 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 2rem;
+}
+
+.mensagem-vazia {
+  grid-column: 1 / -1;
 }
 
 .cartao-produto {

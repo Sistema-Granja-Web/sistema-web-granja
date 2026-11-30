@@ -2,21 +2,29 @@
   <app-menu-lateral></app-menu-lateral>
 
   <main class="conteudo-principal">
-    
-    <header class="cabecalho-admin">
-      <span class="saudacao">Olá, Fornec1</span>
+     <header class="cabecalho-admin">
+      <span class="saudacao">
+        {{ usuarioLogado ? "Olá, " + nomeUsuario : "Bem-vindo!" }}
+      </span>
     </header>
 
     <div class="cabecalho-pagina">
       <h2>Meus Produtos</h2>
-      <button class="botao-novo" (click)="abrirModalNovo()">Novo Produto</button>
+      <button class="botao-novo" (click)="abrirModalNovo()">
+        Novo Produto
+      </button>
     </div>
 
-    <table class="tabela-dados">
+    <p *ngIf="carregando">Carregando produtos...</p>
+    <p *ngIf="!modalAberto && erroMensagem" style="color: #d9534f">
+      {{ erroMensagem }}
+    </p>
+
+    <table class="tabela-dados" *ngIf="!carregando">
       <thead>
         <tr>
           <th>Produto</th>
-          <th>Lote</th>
+          <th>Estoque</th>
           <th>Preço</th>
           <th>Unidade</th>
           <th class="coluna-acoes">Ações</th>
@@ -25,20 +33,54 @@
       <tbody>
         <tr *ngFor="let produto of meusProdutos">
           <td>{{ produto.nome }}</td>
-          <td>{{ produto.lote }}</td>
-          <td>{{ produto.preco }}</td>
+          <td>{{ produto.possuiEstoque ? "Em estoque" : "Sem estoque" }}</td>
+          <td>{{ produto.valor | currency: "BRL" }}</td>
           <td>{{ produto.unidade }}</td>
           <td class="celula-acoes">
-            <button class="botao-acao botao-editar" (click)="editarProduto(produto)" title="Editar">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFA500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            <button
+              class="botao-acao botao-editar"
+              (click)="editarProduto(produto)"
+              title="Editar"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#FFA500"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+                ></path>
+                <path
+                  d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+                ></path>
               </svg>
             </button>
-            <button class="botao-acao botao-excluir" (click)="excluirProduto(produto.id)" title="Excluir">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <button
+              class="botao-acao botao-excluir"
+              (click)="excluirProduto(produto.id)"
+              title="Excluir"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#FF0000"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <polyline points="3 6 5 6 21 6"></polyline>
-                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <path
+                  d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                ></path>
                 <line x1="10" y1="11" x2="10" y2="17"></line>
                 <line x1="14" y1="11" x2="14" y2="17"></line>
               </svg>
@@ -50,42 +92,62 @@
         </tr>
       </tbody>
     </table>
-
   </main>
 </div>
 
 <div class="modal-overlay" *ngIf="modalAberto" (click)="fecharModal()">
   <div class="modal-conteudo" (click)="$event.stopPropagation()">
     <div class="modal-cabecalho">
-      <h2>{{ modoEdicao ? 'Editar Produto' : 'Novo Produto' }}</h2>
+      <h2>{{ modoEdicao ? "Editar Produto" : "Novo Produto" }}</h2>
       <button class="botao-fechar-icone" (click)="fecharModal()">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
     </div>
-    
+
     <form [formGroup]="produtoForm" (ngSubmit)="salvarProduto()">
       <div class="modal-corpo">
         <div class="grupo-entrada">
           <label for="nome">Nome do Produto</label>
-          <input type="text" id="nome" formControlName="nome" placeholder="Ex: Ovos Brancos">
-        </div>
-
-        <div class="grupo-entrada">
-          <label for="lote">Lote</label>
-          <input type="text" id="lote" formControlName="lote" placeholder="Ex: Lote 01">
+          <input
+            type="text"
+            id="nome"
+            formControlName="nome"
+            placeholder="Ex: Ovos Brancos"
+          />
         </div>
 
         <div class="linha-entradas">
           <div class="grupo-entrada metade">
-            <label for="preco">Preço</label>
-            <input type="text" id="preco" formControlName="preco" placeholder="Ex: R$ 15,00">
+            <label for="valor">Preço (R$)</label>
+            <input
+              type="number"
+              step="0.01"
+              min="0.01"
+              id="valor"
+              formControlName="valor"
+              placeholder="15.00"
+            />
           </div>
           <div class="grupo-entrada metade">
             <label for="unidade">Unidade</label>
-            <select id="unidade" formControlName="unidade" class="select-unidade">
+            <select
+              id="unidade"
+              formControlName="unidade"
+              class="select-unidade"
+            >
               <option value="">Selecione...</option>
               <option value="Cartela">Cartela</option>
               <option value="Dúzia">Dúzia</option>
@@ -93,11 +155,45 @@
             </select>
           </div>
         </div>
+
+        <div class="grupo-entrada">
+          <label for="imagemArquivo">Imagem do Produto</label>
+          <input
+            type="file"
+            id="imagemArquivo"
+            accept="image/*"
+            (change)="aoSelecionarArquivo($event)"
+          />
+        </div>
+
+        <div class="grupo-entrada">
+          <label class="label-checkbox">
+            <input type="checkbox" formControlName="possuiEstoque" />
+            <span>Possui estoque</span>
+          </label>
+        </div>
+
+        <p *ngIf="erroMensagem" style="color: #d9534f; margin: 8px 0 0 0">
+          {{ erroMensagem }}
+        </p>
       </div>
-      
+
       <div class="modal-rodape">
-        <button type="button" class="botao-cancelar" (click)="fecharModal()">Cancelar</button>
-        <button type="submit" class="botao-salvar" [disabled]="produtoForm.invalid">Salvar</button>
+        <button
+          type="button"
+          class="botao-cancelar"
+          (click)="fecharModal()"
+          [disabled]="salvando"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          class="botao-salvar"
+          [disabled]="produtoForm.invalid || salvando"
+        >
+          {{ salvando ? "Salvando..." : "Salvar" }}
+        </button>
       </div>
     </form>
   </div>

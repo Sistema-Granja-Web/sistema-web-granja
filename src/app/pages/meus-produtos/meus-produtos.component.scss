@@ -192,7 +192,7 @@
     margin-bottom: 0.4rem;
   }
 
-  input, .select-unidade {
+  input:not([type="checkbox"]), .select-unidade {
     width: 100%;
     padding: 10px 12px;
     border: 1px solid #ddd;
@@ -204,9 +204,29 @@
     transition: border-color 0.2s;
   }
 
-  input:focus, .select-unidade:focus {
+  input:not([type="checkbox"]):focus, .select-unidade:focus {
     border-color: #1A5928;
     background-color: #FFFFFF;
+  }
+
+  .label-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #333;
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      padding: 0;
+      accent-color: #1A5928;
+      cursor: pointer;
+    }
   }
 }
 
