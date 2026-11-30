@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { Router } from '@angular/router';
+import { FornecedorService } from '../../services/fornecedor.service';
 
 @Component({
   selector: 'app-cadastro',
@@ -14,8 +15,15 @@ export class CadastroComponent {
   cadastroForm: FormGroup;
   mostrarSenha = false;
   mostrarConfirmarSenha = false;
+  carregando = false;
+  erroCadastro: string | null = null;
+  sucessoCadastro = false;
 
-  constructor(private fb: FormBuilder, private router: Router) {
+  constructor(
+    private fb: FormBuilder,
+    private router: Router,
+    private fornecedorService: FornecedorService
+  ) {
     this.cadastroForm = this.fb.group({
       nome: ['', [Validators.required, Validators.minLength(3)]],
       cnpj: ['', [Validators.required, Validators.pattern(/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/)]],
@@ -32,7 +40,7 @@ export class CadastroComponent {
     if (valor.length > 14) {
       valor = valor.substring(0, 14);
     }
-    
+
     valor = valor.replace(/^(\d{2})(\d)/, '$1.$2');
     valor = valor.replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3');
     valor = valor.replace(/\.(\d{3})(\d)/, '.$1/$2');
@@ -75,9 +83,30 @@ export class CadastroComponent {
   }
 
   onSubmit() {
-    if (this.cadastroForm.valid) {
-      console.log('Dados do cadastro:', this.cadastroForm.value);
-    }
+    if (this.cadastroForm.invalid) return;
+
+    this.carregando = true;
+    this.erroCadastro = null;
+
+    const { confirmarSenha, ...dadosCadastro } = this.cadastroForm.value;
+
+    this.fornecedorService.cadastrar(dadosCadastro).subscribe({
+      next: () => {
+        this.carregando = false;
+        this.sucessoCadastro = true;
+      },
+      error: (err) => {
+        this.carregando = false;
+        if (err.error?.erro) {
+          this.erroCadastro = err.error.erro;
+        } else if (err.error && typeof err.error === 'object') {
+          const primeiraMensagem = Object.values(err.error)[0];
+          this.erroCadastro = String(primeiraMensagem);
+        } else {
+          this.erroCadastro = 'Erro ao realizar cadastro. Verifique os dados e tente novamente.';
+        }
+      }
+    });
   }
 
   voltarLogin() {

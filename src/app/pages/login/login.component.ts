@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -12,21 +13,44 @@ import { Router } from '@angular/router';
 })
 export class LoginComponent {
   loginForm: FormGroup;
+  erroLogin: string | null = null;
+  carregando = false;
 
-  constructor(private fb: FormBuilder, private router: Router) {
+  constructor(
+    private fb: FormBuilder,
+    private router: Router,
+    private authService: AuthService
+  ) {
     this.loginForm = this.fb.group({
-      usuario: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
       senha: ['', Validators.required]
     });
   }
 
-  onSubmit() {
-    if (this.loginForm.valid) {
-      console.log('Tentativa de login:', this.loginForm.value);
-    }
+  onSubmit(): void {
+    if (this.loginForm.invalid) return;
+
+    this.carregando = true;
+    this.erroLogin = null;
+
+    this.authService.login(this.loginForm.value).subscribe({
+      next: () => {
+        this.carregando = false;
+        this.router.navigate(['/produtos']);
+      },
+      error: (err) => {
+        this.carregando = false;
+        this.erroLogin = err.error?.erro || err.error?.mensagem || 'Falha ao conectar com o servidor.';
+      }
+    });
   }
 
-  criarUsuario() {
+  criarUsuario(): void {
     this.router.navigate(['/cadastro']);
+  }
+
+  continuarSemLogin(): void {
+    this.authService.limparSessao();
+    this.router.navigate(['/produtos']);
   }
 }
