@@ -4,13 +4,25 @@
   </div>
 
   <nav class="navegacao">
-    <a routerLink="/fornecedores" routerLinkActive="ativo" class="item-menu">Fornecedores</a>
-    <a routerLink="/produtos" routerLinkActive="ativo" class="item-menu">Produtos</a>
-    <a routerLink="/minha-conta" routerLinkActive="ativo" class="item-menu">Minha Conta</a>
-    <a routerLink="/meus-produtos" routerLinkActive="ativo" class="item-menu">Meus Produtos</a>
+    <ng-container *ngIf="estaLogado && ehAdmin">
+      <a routerLink="/fornecedores" routerLinkActive="ativo" class="item-menu">Fornecedores</a>
+      <a routerLink="/produtos" routerLinkActive="ativo" class="item-menu">Produtos</a>
+      <a routerLink="/minha-conta" routerLinkActive="ativo" class="item-menu">Minha Conta</a>
+    </ng-container>
+
+    <ng-container *ngIf="estaLogado && !ehAdmin">
+      <a routerLink="/meus-produtos" routerLinkActive="ativo" class="item-menu">Meus Produtos</a>
+      <a routerLink="/produtos" routerLinkActive="ativo" class="item-menu">Produtos</a>
+      <a routerLink="/minha-conta" routerLinkActive="ativo" class="item-menu">Minha Conta</a>
+    </ng-container>
+
+    <ng-container *ngIf="!estaLogado">
+      <a routerLink="/produtos" routerLinkActive="ativo" class="item-menu">Produtos</a>
+    </ng-container>
   </nav>
 
   <div class="rodape-menu">
-    <button class="botao-sair" (click)="sair()">Sair</button>
+    <button *ngIf="estaLogado" class="botao-sair" (click)="sair()">Sair</button>
+    <button *ngIf="!estaLogado" class="botao-sair" (click)="entrar()">Entrar</button>
   </div>
 </aside>
