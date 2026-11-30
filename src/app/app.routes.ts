@@ -7,33 +7,33 @@ import { MinhaContaComponent } from './pages/minha-conta/minha-conta.component';
 import { MeusProdutosComponent } from './pages/meus-produtos/meus-produtos.component';
 
 export const routes: Routes = [
-  { 
-    path: 'login', 
-    component: LoginComponent 
+  {
+    path: 'login',
+    component: LoginComponent
   },
-  { 
-    path: 'cadastro', 
-    component: CadastroComponent 
+  {
+    path: 'cadastro',
+    component: CadastroComponent
   },
-  { 
-    path: 'fornecedores', 
-    component: FornecedoresComponent 
+  {
+    path: 'fornecedores',
+    component: FornecedoresComponent
   },
-  { 
-    path: 'produtos', 
-    component: ProdutosComponent 
+  {
+    path: 'produtos',
+    component: ProdutosComponent
   },
-  { 
-    path: 'minha-conta', 
-    component: MinhaContaComponent 
+  {
+    path: 'minha-conta',
+    component: MinhaContaComponent
   },
-  { 
-    path: 'meus-produtos', 
-    component: MeusProdutosComponent 
+  {
+    path: 'meus-produtos',
+    component: MeusProdutosComponent
   },
-  { 
-    path: '', 
-    redirectTo: 'login', 
-    pathMatch: 'full' 
+  {
+    path: '',
+    redirectTo: 'produtos',
+    pathMatch: 'full'
   }
 ];
