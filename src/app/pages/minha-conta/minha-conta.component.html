@@ -2,9 +2,11 @@
   <app-menu-lateral></app-menu-lateral>
 
   <main class="conteudo-principal">
-    
-    <header class="cabecalho-admin">
-      <span class="saudacao">Olá, Fornec1</span>
+
+     <header class="cabecalho-admin">
+      <span class="saudacao">
+        {{ usuarioLogado ? "Olá, " + nomeUsuario : "Bem-vindo!" }}
+      </span>
     </header>
 
     <div class="container-edicao">
@@ -16,8 +18,12 @@
           Dados atualizados com sucesso!
         </div>
 
+        <div class="erro-validacao" *ngIf="mensagemErro" style="margin-bottom: 16px; font-size: 0.9rem;">
+          {{ mensagemErro }}
+        </div>
+
         <form [formGroup]="contaForm" (ngSubmit)="onSubmit()">
-          
+
           <div class="linha-entradas">
             <div class="grupo-entrada metade">
               <label for="nome">Nome do Fornecedor</label>
@@ -77,7 +83,9 @@
           </div>
 
           <div class="botoes-acao">
-            <button type="submit" class="botao-salvar" [disabled]="contaForm.invalid">Salvar Alterações</button>
+            <button type="submit" class="botao-salvar" [disabled]="contaForm.invalid || salvando">
+              {{ salvando ? 'Salvando...' : 'Salvar Alterações' }}
+            </button>
           </div>
         </form>
 

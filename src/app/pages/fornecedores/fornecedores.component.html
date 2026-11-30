@@ -2,43 +2,52 @@
   <app-menu-lateral></app-menu-lateral>
 
   <main class="conteudo-principal">
-    
-    <header class="cabecalho-admin">
-      <span class="saudacao">Olá, Administrador</span>
+
+     <header class="cabecalho-admin">
+      <span class="saudacao">
+        {{ usuarioLogado ? "Olá, " + nomeUsuario : "Bem-vindo!" }}
+      </span>
     </header>
 
     <div class="area-pesquisa">
-      <input type="text" class="input-pesquisa" placeholder="Pesquisar">
+      <input
+        type="text"
+        class="input-pesquisa"
+        placeholder="Pesquisar"
+        (input)="aoPesquisar($event)">
       <svg class="icone-pesquisa" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
     </div>
 
-    <table class="tabela-dados">
+    <p *ngIf="carregando">Carregando fornecedores...</p>
+    <p *ngIf="erroMensagem" style="color: #d9534f;">{{ erroMensagem }}</p>
+
+    <table class="tabela-dados" *ngIf="!carregando">
       <thead>
         <tr>
           <th>Fornecedor</th>
           <th>CNPJ</th>
           <th>Endereço</th>
           <th>Telefone</th>
+          <th>Status</th>
           <th></th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let forn of listaFornecedores">
+        <tr *ngFor="let forn of fornecedoresFiltrados">
           <td>{{ forn.nome }}</td>
           <td>{{ forn.cnpj }}</td>
           <td>{{ forn.endereco }}</td>
           <td>{{ forn.telefone }}</td>
+          <td>{{ forn.ativo ? 'Ativo' : 'Inativo' }}</td>
           <td class="celula-acoes">
-            <button class="botao-acao botao-editar">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFA500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-              </svg>
-            </button>
-            <button class="botao-acao botao-excluir">
+            <button
+              class="botao-acao botao-excluir"
+              (click)="excluirFornecedor(forn)"
+              [disabled]="!forn.ativo"
+              title="Excluir">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="3 6 5 6 21 6"></polyline>
                 <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
@@ -47,6 +56,9 @@
               </svg>
             </button>
           </td>
+        </tr>
+        <tr *ngIf="!erroMensagem && fornecedoresFiltrados.length === 0">
+          <td colspan="6" style="text-align: center;">Nenhum fornecedor encontrado.</td>
         </tr>
       </tbody>
     </table>
